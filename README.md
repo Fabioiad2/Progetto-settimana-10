@@ -1,16 +1,90 @@
-# React + Vite
+# ⛅ EpiWeather
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+App meteo moderna e responsive costruita con **React**, **Vite** e **Bootstrap**, alimentata dall'API di **OpenWeatherMap**.
 
-Currently, two official plugins are available:
+## ✨ Funzionalità
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 🔍 **Ricerca città** — cerca il meteo di qualsiasi città nel mondo (con invio da tastiera o bottone)
+- 🌡️ **Condizioni attuali** — temperatura, descrizione del tempo e icona dinamica
+- 💨 **Dettagli meteo** — vento, umidità, temperatura minima e massima
+- 🌅 **Alba e tramonto** — orari formattati in orario locale
+- ❌ **Gestione errori** — messaggio dedicato se la città non viene trovata, più una pagina 404
+- 📱 **Design responsive** — glassmorphism, gradienti e animazioni, ottimizzato per mobile e desktop
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Tecnologia | Uso |
+| --- | --- |
+| [React 19](https://react.dev/) | Libreria UI |
+| [Vite](https://vite.dev/) | Build tool e dev server |
+| [React Router](https://reactrouter.com/) | Routing (home, dettaglio città, 404) |
+| [React Bootstrap](https://react-bootstrap.github.io/) | Componenti UI |
+| [OpenWeatherMap API](https://openweathermap.org/api) | Dati meteo |
 
-## Expanding the Oxlint configuration
+## 📁 Struttura del progetto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```
+epiweather/
+├── index.html
+├── package.json
+├── config.js              # API key di OpenWeatherMap
+├── vite.config.js
+└── src/
+    ├── main.jsx           # Entry point (import Bootstrap + CSS custom)
+    ├── App.jsx            # Router e logica di ricerca città
+    ├── index.css          # Tema glassmorphism (sopra Bootstrap)
+    └── components/
+        ├── Layout.jsx     # Layout con header e <Outlet/>
+        ├── Header.jsx     # Brand + barra di ricerca
+        ├── Home.jsx       # Pagina home / preferiti
+        ├── DetailMeteo.jsx# Dettaglio meteo della città
+        └── NotFound.jsx   # Pagina 404
+```
+
+## 🚀 Avvio del progetto
+
+### 1. Configura la API key
+
+Crea (o modifica) il file `config.js` nella root del progetto:
+
+```js
+export const API_KEY = "LA_TUA_API_KEY";
+```
+
+Ottieni una chiave gratuita su [openweathermap.org](https://openweathermap.org/).
+
+> 💡 Suggerimento: aggiungi `config.js` al `.gitignore` per non esporre la chiave.
+
+### 2. Installa le dipendenze
+
+```bash
+npm install
+```
+
+### 3. Avvia il dev server
+
+```bash
+npm run dev
+```
+
+L'app sarà disponibile su `http://localhost:5173`.
+
+### Altri comandi
+
+```bash
+npm run build    # Build di produzione in dist/
+npm run preview  # Anteprima della build
+npm run lint     # Linting con oxlint
+```
+
+## 🗺️ Rotte
+
+| Rotta | Pagina |
+| --- | --- |
+| `/` | Home |
+| `/meteo/:city` | Dettaglio meteo della città |
+| `*` | 404 — pagina non trovata |
+
+## 📄 Licenza
+
+Progetto didattico — Epicode.

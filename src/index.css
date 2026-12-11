@@ -1,0 +1,329 @@
+/* ===== Tema Meteo App (sopra Bootstrap) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg-grad-1: #0f1c2e;
+  --bg-grad-2: #16324f;
+  --bg-grad-3: #1f4d6b;
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-main: #eaf2f8;
+  --text-muted: #9fb3c8;
+  --accent: #4fc3f7;
+  --accent-warm: #ffb74d;
+}
+
+html, body {
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 55%, var(--bg-grad-3) 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- Header (Bootstrap Navbar) ---------- */
+.app-header {
+  background: rgba(15, 28, 46, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  margin-bottom: 2rem;
+}
+
+.app-header .navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+  background: linear-gradient(90deg, #ffffff, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-icon {
+  color: var(--accent-warm);
+  flex-shrink: 0;
+}
+
+.app-header .search-bar {
+  max-width: 420px;
+}
+
+.app-header .form-control {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  border-radius: 50rem;
+  padding: 0.55rem 1.1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.app-header .form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.app-header .form-control:focus {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(79, 195, 247, 0.2);
+}
+
+.btn-search {
+  background: linear-gradient(135deg, var(--accent), #2196f3);
+  border: none;
+  color: #0f1c2e;
+  font-weight: 600;
+  border-radius: 50rem;
+  padding: 0.55rem 1.4rem;
+  transition: transform 0.15s, box-shadow 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-search:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(33, 150, 243, 0.45);
+}
+
+/* ---------- Cards glass ---------- */
+.card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-main);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(79, 195, 247, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Home ---------- */
+.section-title {
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 1rem 0 1.25rem;
+}
+
+.empty-state {
+  color: var(--text-muted);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state svg {
+  color: var(--accent);
+}
+
+.fav-card {
+  padding: 1.4rem 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.fav-card h4 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-pin {
+  color: var(--accent);
+}
+
+a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+/* ---------- Dettaglio meteo ---------- */
+.detail-hero {
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+.detail-hero .city-name {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.detail-hero .country {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.detail-hero .temp {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #ffffff, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.detail-hero .weather-desc {
+  color: var(--text-muted);
+  text-transform: capitalize;
+  margin: 0;
+}
+
+.weather-icon {
+  line-height: 1;
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.sun-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  font-weight: 500;
+}
+
+.sun-icon {
+  color: var(--accent-warm);
+  flex-shrink: 0;
+}
+
+.sun-card .sun-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sun-card .sun-time {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.stat-card {
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.stat-card .stat-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.stat-label svg {
+  color: var(--accent);
+}
+
+.stat-card .stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0.35rem 0 0;
+}
+
+.detail-grid-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Spinner / stati ---------- */
+.spinner-border {
+  color: var(--accent);
+}
+
+.loading-wrap {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.not-found-msg {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-found-msg p {
+  margin: 0;
+}
+
+/* ---------- 404 ---------- */
+.notfound-wrap {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.notfound-wrap h2 {
+  font-size: 4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffffff, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-home {
+  background: linear-gradient(135deg, var(--accent), #2196f3);
+  border: none;
+  color: #0f1c2e;
+  font-weight: 600;
+  border-radius: 50rem;
+  padding: 0.6rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-home:hover {
+  color: #0f1c2e;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(33, 150, 243, 0.45);
+}
+
+.text-muted-custom {
+  color: var(--text-muted);
+}
