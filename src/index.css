@@ -31,6 +31,9 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--glass-border);
   margin-bottom: 2rem;
+  /* l'header (e quindi il dropdown preferiti) deve stare sopra le card */
+  position: relative;
+  z-index: 1030;
 }
 
 .app-header .navbar-brand {
@@ -89,6 +92,114 @@ body {
 .btn-search:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(33, 150, 243, 0.45);
+}
+
+/* ---------- Navbar: zona destra + dropdown preferiti ---------- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.fav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  border-radius: 50rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.fav-dropdown-toggle::after {
+  margin-left: 0.15rem;
+  vertical-align: 0.15em;
+}
+
+.fav-dropdown-toggle:hover,
+.fav-dropdown-toggle:focus,
+.fav-dropdown-toggle:active,
+.show > .fav-dropdown-toggle {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: var(--accent) !important;
+  color: var(--text-main) !important;
+  box-shadow: none !important;
+}
+
+.fav-dropdown-toggle svg {
+  color: var(--accent-warm);
+}
+
+.fav-badge {
+  background: linear-gradient(135deg, var(--accent), #2196f3);
+  color: #0f1c2e;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 50rem;
+  padding: 0.05rem 0.45rem;
+  min-width: 1.3rem;
+  text-align: center;
+}
+
+.fav-menu {
+  z-index: 1040;
+  background: rgba(15, 28, 46, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 0.9rem;
+  padding: 0.4rem;
+  min-width: 12rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.fav-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  transition: background 0.15s ease;
+}
+
+.fav-menu .dropdown-item:hover,
+.fav-menu .dropdown-item:focus {
+  background: rgba(79, 195, 247, 0.14);
+  color: var(--text-main);
+}
+
+.fav-menu-pin {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Navbar: su mobile il toggle preferiti non mostra il testo, solo stella + badge */
+@media (max-width: 575.98px) {
+  .fav-dropdown-label {
+    display: none;
+  }
+
+  .fav-dropdown-toggle {
+    padding: 0.45rem 0.65rem;
+  }
+
+  .nav-right .search-bar {
+    max-width: 170px;
+  }
+}
+
+@media (min-width: 992px) {
+  .nav-right {
+    flex: 1;
+    justify-content: flex-end;
+  }
 }
 
 /* ---------- Cards glass ---------- */
@@ -155,6 +266,43 @@ a {
 .detail-hero {
   padding: 1.75rem 1.5rem;
   text-align: center;
+  position: relative;
+}
+
+/* ---------- Toggle preferiti (hero) ---------- */
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fav-toggle:hover {
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.5);
+  transform: translateY(-1px);
+}
+
+.fav-toggle.active {
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.6);
+  background: rgba(239, 83, 80, 0.12);
 }
 
 .detail-hero .city-name {

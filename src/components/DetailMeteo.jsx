@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { Button, Card, Col, Container, Row, Spinner } from "react-bootstrap";
+import { Card, Col, Container, Row, Spinner } from "react-bootstrap";
 import {useParams } from "react-router"
 import {
     FiSun, FiCloud, FiCloudRain, FiCloudDrizzle, FiCloudSnow, FiCloudLightning,
     FiWind, FiDroplet, FiThermometer,
-    FiSunrise, FiSunset, FiCloudOff,
+    FiSunrise, FiSunset, FiCloudOff, FiHeart,
 } from "react-icons/fi"
 
 const weatherIcons = {
@@ -25,7 +25,7 @@ const weatherIcons = {
     Tornado: FiWind,
 };
 
-const DetailMeteo = ({getDetailCity, isLoading, cityMeteo}) => {
+const DetailMeteo = ({getDetailCity, isLoading, cityMeteo, addPreferito, removePreferito, preferiti}) => {
     const { city } = useParams()
  
     console.log(city);
@@ -44,6 +44,14 @@ const DetailMeteo = ({getDetailCity, isLoading, cityMeteo}) => {
     };
 
     const WeatherIcon = cityMeteo ? (weatherIcons[cityMeteo.weather[0].main] || FiCloud) : FiCloud;
+
+    // La città attuale è già nei preferiti?
+    const isFav = cityMeteo && preferiti?.some(p => p.name === cityMeteo.name)
+
+    const togglePreferito = () => {
+        if (!cityMeteo) return
+        isFav ? removePreferito(cityMeteo) : addPreferito(cityMeteo)
+    }
 
     return <>
     {isLoading && (
@@ -94,7 +102,18 @@ const DetailMeteo = ({getDetailCity, isLoading, cityMeteo}) => {
                     </Col>
                     <Col sm={12} md={4}>
                         <Card className="detail-hero">
-                            <p className="country">{cityMeteo.sys.country}</p>
+                            <div className="hero-top">
+                                <p className="country mb-0">{cityMeteo.sys.country}</p>
+                                <button
+                                    className={`fav-toggle ${isFav ? "active" : ""}`}
+                                    onClick={togglePreferito}
+                                    aria-label={isFav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                                    title={isFav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                                >
+                                    <FiHeart size={16} fill={isFav ? "currentColor" : "none"} />
+                                    <span>{isFav ? "Nei preferiti" : "Aggiungi"}</span>
+                                </button>
+                            </div>
                             <h2 className="city-name">{cityMeteo.name}</h2>
                             <div className="weather-icon"><WeatherIcon size={72} strokeWidth={1.5} /></div>
                             <div className="temp">{Math.round(cityMeteo.main.temp)}°C</div>

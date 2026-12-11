@@ -11,7 +11,7 @@ const Home = ({preferiti})=>{
                 <Col xs={12}>
                     <h3 className="section-title">I tuoi preferiti</h3>
                 </Col>
-                {!preferiti && (
+                {preferiti.length === 0 && (
                     <Col xs={12}>
                         <Card>
                             <div className="empty-state p-4">
@@ -21,9 +21,9 @@ const Home = ({preferiti})=>{
                         </Card>
                     </Col>
                 )}
-                {preferiti && preferiti.map(p=>(
-                <Col sm={12} md={4}>
-                    <Link key={p.id}  to={`/meteo/${p.name}`}>
+                {preferiti.map(p=>(
+                <Col sm={12} md={4} key={p.name}>
+                    <Link to={`/meteo/${p.name}`}>
                     <Card className="fav-card">
                         <h4><FiMapPin size={16} className="me-2 fav-pin" />{p.name}</h4>
                     </Card>

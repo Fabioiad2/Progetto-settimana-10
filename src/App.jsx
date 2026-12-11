@@ -10,22 +10,52 @@ import NotFound from './components/NotFound'
 function App() {
   const [isLoading, setIsLoading] = useState(false)
   const [cityMeteo, setCityMeteo] = useState(null)
-  const [search, setSearch] = useState(null)
-     
+  const [search, setSearch] = useState('') // stringa vuota = input controlled e valido
+  // Stato iniziale letto da localStorage (una sola volta, al primo render)
+  const [preferiti, setPreferiti] = useState(() => {
+    try {
+      const salvati = localStorage.getItem('preferiti')
+      const parsed = salvati ? JSON.parse(salvati) : []
+      // sicurezza: se in localStorage c'è un dato vecchio/corrotto, riparti da []
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return [] // JSON corrotto → ripartiamo da lista vuota
+    }
+  })
+
+  // Aggiunge un preferito senza duplicati (per nome)
+  const addPreferito = (obj) => {
+    setPreferiti(prev => {
+      const giaEsiste = prev.some(p => p.name === obj.name)
+      if (giaEsiste) return prev // già presente: mantieni lo stato attuale
+      return [...prev, obj] // spread dell'array: vecchi elementi + il nuovo
+    })
+  }
+
+  // Rimuove un preferito per nome
+  const removePreferito = (obj) => {
+    setPreferiti(prev => prev.filter(p => p.name !== obj.name))
+  }
+
+  // Salva automaticamente su localStorage ad ogni cambio di 'preferiti'
+  useEffect(() => {
+    localStorage.setItem('preferiti', JSON.stringify(preferiti))
+  }, [preferiti])
 
    const getDetailCity = async (cityName) => {
         try {
             setIsLoading(true)
+            setCityMeteo(null) // azzera i dati vecchi: se la fetch fallisce, la UI mostrerà "Città non trovata"
             const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&units=metric&lang=it&appid=${API_KEY}`)
             if (!response.ok) {
                 throw new Error('Error')
             }
             const data = await response.json()
-            console.log(data);
             setCityMeteo(data)
 
 
         } catch (err) {
+            setCityMeteo(null) // rete/errore → stesso comportamento: stato vuoto, UI gestisce il "non trovato"
             console.error(err)
         }
         finally {
@@ -37,9 +67,9 @@ function App() {
     <>
   <BrowserRouter>
     <Routes>
-      <Route  element={<Layout setSearch={setSearch} search={search}/>}>
-      <Route index  element={<Home/>} />
-      <Route path="/meteo/:city" element={<DetailMeteo cityMeteo={cityMeteo} isLoading={isLoading} getDetailCity={getDetailCity}/>} />
+      <Route  element={<Layout preferiti={preferiti} setSearch={setSearch} search={search}/>}>
+      <Route index  element={<Home preferiti={preferiti}/>} />
+      <Route path="/meteo/:city" element={<DetailMeteo addPreferito={addPreferito} removePreferito={removePreferito} preferiti={preferiti} cityMeteo={cityMeteo} isLoading={isLoading} getDetailCity={getDetailCity}/>} />
       <Route path='*' element={<NotFound/>}></Route>
       </Route>
     </Routes>

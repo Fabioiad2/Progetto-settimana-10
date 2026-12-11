@@ -1,9 +1,9 @@
 import { Outlet } from "react-router"
 import Header from "./Header"
 
-const Layout = ({setSearch, search})=>{
+const Layout = ({setSearch, search, preferiti})=>{
     return <>
-    <Header setSearch={setSearch} search={search}/>
+    <Header preferiti={preferiti} setSearch={setSearch} search={search}/>
         <Outlet/>
     </>
 }
