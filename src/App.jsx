@@ -5,6 +5,7 @@ import Home from './components/Home'
 import DetailMeteo from './components/DetailMeteo'
 import Layout from './components/Layout'
 import { API_KEY } from '../config'
+import NotFound from './components/NotFound'
 
 function App() {
   const [isLoading, setIsLoading] = useState(false)
@@ -39,6 +40,7 @@ function App() {
       <Route  element={<Layout setSearch={setSearch} search={search}/>}>
       <Route index  element={<Home/>} />
       <Route path="/meteo/:city" element={<DetailMeteo cityMeteo={cityMeteo} isLoading={isLoading} getDetailCity={getDetailCity}/>} />
+      <Route path='*' element={<NotFound/>}></Route>
       </Route>
     </Routes>
   </BrowserRouter>
