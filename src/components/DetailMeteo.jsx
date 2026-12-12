@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Card, Col, Container, Row, Spinner } from "react-bootstrap";
-import {useParams } from "react-router"
+import {Link, useParams } from "react-router"
 import {
     FiSun, FiCloud, FiCloudRain, FiCloudDrizzle, FiCloudSnow, FiCloudLightning,
     FiWind, FiDroplet, FiThermometer,
     FiSunrise, FiSunset, FiCloudOff, FiHeart,
+    FiMapPin,
 } from "react-icons/fi"
+import RowPreferiti from "./RowPreferiti";
 
 const weatherIcons = {
     Thunderstorm: FiCloudLightning,
@@ -135,6 +137,7 @@ const DetailMeteo = ({getDetailCity, isLoading, cityMeteo, addPreferito, removeP
                             </div>
                         </Card>
                     </Col>
+                    <RowPreferiti preferiti={preferiti}/>
                 </>}
             </Row>
         </Container>

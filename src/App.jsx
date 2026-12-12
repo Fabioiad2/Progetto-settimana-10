@@ -69,7 +69,7 @@ function App() {
     <Routes>
       <Route  element={<Layout preferiti={preferiti} setSearch={setSearch} search={search}/>}>
       <Route index  element={<Home preferiti={preferiti}/>} />
-      <Route path="/meteo/:city" element={<DetailMeteo addPreferito={addPreferito} removePreferito={removePreferito} preferiti={preferiti} cityMeteo={cityMeteo} isLoading={isLoading} getDetailCity={getDetailCity}/>} />
+      <Route path="/meteo/:city" element={<DetailMeteo  addPreferito={addPreferito} removePreferito={removePreferito} preferiti={preferiti} cityMeteo={cityMeteo} isLoading={isLoading} getDetailCity={getDetailCity}/>} />
       <Route path='*' element={<NotFound/>}></Route>
       </Route>
     </Routes>

@@ -1,38 +1,7 @@
-import { useEffect, useState } from "react"
-import { Card, Col, Container, Row } from "react-bootstrap"
-import { Link } from "react-router"
-import { FiGlobe, FiMapPin } from "react-icons/fi"
+import RowPreferiti from "./RowPreferiti"
 const Home = ({preferiti})=>{
-    
-
     return <>
-       <Container>
-            <Row className="g-4">
-                <Col xs={12}>
-                    <h3 className="section-title">I tuoi preferiti</h3>
-                </Col>
-                {preferiti.length === 0 && (
-                    <Col xs={12}>
-                        <Card>
-                            <div className="empty-state p-4">
-                                <FiGlobe size={20} className="me-2" />
-                                Non ci sono preferiti — cerca una città per iniziare!
-                            </div>
-                        </Card>
-                    </Col>
-                )}
-                {preferiti.map(p=>(
-                <Col sm={12} md={4} key={p.name}>
-                    <Link to={`/meteo/${p.name}`}>
-                    <Card className="fav-card">
-                        <h4><FiMapPin size={16} className="me-2 fav-pin" />{p.name}</h4>
-                    </Card>
-                
-                    </Link>
-                </Col>
-                ))}
-            </Row>
-       </Container>
+               <RowPreferiti preferiti={preferiti}/>
     </>
 }
 
