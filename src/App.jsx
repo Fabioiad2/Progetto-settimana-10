@@ -2,20 +2,20 @@ import {useEffect, useState } from 'react'
 import './App.css'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import Home from './components/Home'
-import DetailMeteo from './components/DetailMeteo'
+import WeatherDetail from './components/DetailMeteo'
 import Layout from './components/Layout'
 import { API_KEY } from '../config'
 import NotFound from './components/NotFound'
 
 function App() {
   const [isLoading, setIsLoading] = useState(false)
-  const [cityMeteo, setCityMeteo] = useState(null)
+  const [cityWeather, setCityWeather] = useState(null)
   const [search, setSearch] = useState('') // stringa vuota = input controlled e valido
   // Stato iniziale letto da localStorage (una sola volta, al primo render)
-  const [preferiti, setPreferiti] = useState(() => {
+  const [favorites, setFavorites] = useState(() => {
     try {
-      const salvati = localStorage.getItem('preferiti')
-      const parsed = salvati ? JSON.parse(salvati) : []
+      const savedFavorites = localStorage.getItem('preferiti')
+      const parsed = savedFavorites ? JSON.parse(savedFavorites) : []
       // sicurezza: se in localStorage c'è un dato vecchio/corrotto, riparti da []
       return Array.isArray(parsed) ? parsed : []
     } catch {
@@ -24,38 +24,38 @@ function App() {
   })
 
   // Aggiunge un preferito senza duplicati (per nome)
-  const addPreferito = (obj) => {
-    setPreferiti(prev => {
-      const giaEsiste = prev.some(p => p.name === obj.name)
-      if (giaEsiste) return prev // già presente: mantieni lo stato attuale
+  const addFavorite = (obj) => {
+    setFavorites(prev => {
+      const alreadyExists = prev.some(p => p.name === obj.name)
+      if (alreadyExists) return prev // già presente: mantieni lo stato attuale
       return [...prev, obj] // spread dell'array: vecchi elementi + il nuovo
     })
   }
 
   // Rimuove un preferito per nome
-  const removePreferito = (obj) => {
-    setPreferiti(prev => prev.filter(p => p.name !== obj.name))
+  const removeFavorite = (obj) => {
+    setFavorites(prev => prev.filter(p => p.name !== obj.name))
   }
 
   // Salva automaticamente su localStorage ad ogni cambio di 'preferiti'
   useEffect(() => {
-    localStorage.setItem('preferiti', JSON.stringify(preferiti))
-  }, [preferiti])
+    localStorage.setItem('preferiti', JSON.stringify(favorites))
+  }, [favorites])
 
-   const getDetailCity = async (cityName) => {
+   const getCityWeather = async (cityName) => {
         try {
             setIsLoading(true)
-            setCityMeteo(null) // azzera i dati vecchi: se la fetch fallisce, la UI mostrerà "Città non trovata"
+            setCityWeather(null) // azzera i dati vecchi: se la fetch fallisce, la UI mostrerà "Città non trovata"
             const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&units=metric&lang=it&appid=${API_KEY}`)
             if (!response.ok) {
                 throw new Error('Error')
             }
             const data = await response.json()
-            setCityMeteo(data)
+            setCityWeather(data)
 
 
         } catch (err) {
-            setCityMeteo(null) // rete/errore → stesso comportamento: stato vuoto, UI gestisce il "non trovato"
+            setCityWeather(null) // rete/errore → stesso comportamento: stato vuoto, UI gestisce il "non trovato"
             console.error(err)
         }
         finally {
@@ -67,9 +67,9 @@ function App() {
     <>
   <BrowserRouter>
     <Routes>
-      <Route  element={<Layout preferiti={preferiti} setSearch={setSearch} search={search}/>}>
-      <Route index  element={<Home preferiti={preferiti}/>} />
-      <Route path="/meteo/:city" element={<DetailMeteo  addPreferito={addPreferito} removePreferito={removePreferito} preferiti={preferiti} cityMeteo={cityMeteo} isLoading={isLoading} getDetailCity={getDetailCity}/>} />
+      <Route  element={<Layout favorites={favorites} setSearch={setSearch} search={search}/>}>
+      <Route index  element={<Home favorites={favorites}/>} />
+      <Route path="/meteo/:city" element={<WeatherDetail  addFavorite={addFavorite} removeFavorite={removeFavorite} favorites={favorites} cityWeather={cityWeather} isLoading={isLoading} getCityWeather={getCityWeather}/>} />
       <Route path='*' element={<NotFound/>}></Route>
       </Route>
     </Routes>

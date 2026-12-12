@@ -7,7 +7,8 @@ import {
     FiSunrise, FiSunset, FiCloudOff, FiHeart,
     FiMapPin,
 } from "react-icons/fi"
-import RowPreferiti from "./RowPreferiti";
+import FavoritesRow from "./RowPreferiti";
+import ForecastChart from "./GraficoPrevisioni";
 
 const weatherIcons = {
     Thunderstorm: FiCloudLightning,
@@ -27,14 +28,14 @@ const weatherIcons = {
     Tornado: FiWind,
 };
 
-const DetailMeteo = ({getDetailCity, isLoading, cityMeteo, addPreferito, removePreferito, preferiti}) => {
+const WeatherDetail = ({getCityWeather, isLoading, cityWeather, addFavorite, removeFavorite, favorites}) => {
     const { city } = useParams()
  
     console.log(city);
   
 
     useEffect(() => {
-        getDetailCity(city)
+        getCityWeather(city)
     }, [city])
 
     const formatTime = (timestamp) => {
@@ -45,14 +46,14 @@ const DetailMeteo = ({getDetailCity, isLoading, cityMeteo, addPreferito, removeP
         });
     };
 
-    const WeatherIcon = cityMeteo ? (weatherIcons[cityMeteo.weather[0].main] || FiCloud) : FiCloud;
+    const WeatherIcon = cityWeather ? (weatherIcons[cityWeather.weather[0].main] || FiCloud) : FiCloud;
 
     // La città attuale è già nei preferiti?
-    const isFav = cityMeteo && preferiti?.some(p => p.name === cityMeteo.name)
+    const isFavorite = cityWeather && favorites?.some(p => p.name === cityWeather.name)
 
-    const togglePreferito = () => {
-        if (!cityMeteo) return
-        isFav ? removePreferito(cityMeteo) : addPreferito(cityMeteo)
+    const toggleFavorite = () => {
+        if (!cityWeather) return
+        isFavorite ? removeFavorite(cityWeather) : addFavorite(cityWeather)
     }
 
     return <>
@@ -63,7 +64,7 @@ const DetailMeteo = ({getDetailCity, isLoading, cityMeteo, addPreferito, removeP
         </div>
     )}
 
-    {!cityMeteo && !isLoading && (
+    {!cityWeather && !isLoading && (
         <div className="not-found-msg">
             <FiCloudOff size={36} className="mb-3" />
             <p>Città non trovata</p>
@@ -72,75 +73,76 @@ const DetailMeteo = ({getDetailCity, isLoading, cityMeteo, addPreferito, removeP
 
         <Container className="py-4">
             <Row className="g-4">
-                {cityMeteo && <>
-                    <Col sm={12} md={8}>
+                {cityWeather && <>
                         <h6 className="detail-grid-title">Condizioni attuali</h6>
+                    <Col sm={12} md={8}>
                         <Row className="g-3">
                             <Col sm={12} md={6}>
                                 <Card className="stat-card">
                                     <p className="stat-label"><FiWind size={15} /> Vento</p>
-                                    <p className="stat-value">{cityMeteo.wind.speed} Km/h</p>
+                                    <p className="stat-value">{cityWeather.wind.speed} Km/h</p>
                                 </Card>
                             </Col>
                             <Col sm={12} md={6}>
                                 <Card className="stat-card">
                                     <p className="stat-label"><FiDroplet size={15} /> Umidità</p>
-                                    <p className="stat-value">{cityMeteo.main.humidity}%</p>
+                                    <p className="stat-value">{cityWeather.main.humidity}%</p>
                                 </Card>
                             </Col>
                             <Col sm={12} md={6}>
                                 <Card className="stat-card">
                                     <p className="stat-label"><FiThermometer size={15} /> Temp Min</p>
-                                    <p className="stat-value">{cityMeteo.main.temp_min}°</p>
+                                    <p className="stat-value">{cityWeather.main.temp_min}°</p>
                                 </Card>
                             </Col>
                             <Col sm={12} md={6}>
                                 <Card className="stat-card">
                                     <p className="stat-label"><FiThermometer size={15} /> Temp Max</p>
-                                    <p className="stat-value">{cityMeteo.main.temp_max}°</p>
+                                    <p className="stat-value">{cityWeather.main.temp_max}°</p>
                                 </Card>
                             </Col>
                         </Row>
+                        <ForecastChart cityWeather={cityWeather}/>
                     </Col>
                     <Col sm={12} md={4}>
                         <Card className="detail-hero">
                             <div className="hero-top">
-                                <p className="country mb-0">{cityMeteo.sys.country}</p>
+                                <p className="country mb-0">{cityWeather.sys.country}</p>
                                 <button
-                                    className={`fav-toggle ${isFav ? "active" : ""}`}
-                                    onClick={togglePreferito}
-                                    aria-label={isFav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
-                                    title={isFav ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                                    className={`fav-toggle ${isFavorite ? "active" : ""}`}
+                                    onClick={toggleFavorite}
+                                    aria-label={isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                                    title={isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
                                 >
-                                    <FiHeart size={16} fill={isFav ? "currentColor" : "none"} />
-                                    <span>{isFav ? "Nei preferiti" : "Aggiungi"}</span>
+                                    <FiHeart size={16} fill={isFavorite ? "currentColor" : "none"} />
+                                    <span>{isFavorite ? "Nei preferiti" : "Aggiungi"}</span>
                                 </button>
                             </div>
-                            <h2 className="city-name">{cityMeteo.name}</h2>
+                            <h2 className="city-name">{cityWeather.name}</h2>
                             <div className="weather-icon"><WeatherIcon size={72} strokeWidth={1.5} /></div>
-                            <div className="temp">{Math.round(cityMeteo.main.temp)}°C</div>
-                            <p className="weather-desc">{cityMeteo.weather[0].description}</p>
+                            <div className="temp">{Math.round(cityWeather.main.temp)}°C</div>
+                            <p className="weather-desc">{cityWeather.weather[0].description}</p>
                         </Card>
                         <h6 className="detail-grid-title mt-4 mb-3">Alba e tramonto</h6>
                         <Card className="sun-card mb-3">
                             <FiSunrise size={30} className="sun-icon" />
                             <div>
                                 <div className="sun-label">Alba</div>
-                                <div className="sun-time">{formatTime(cityMeteo.sys.sunrise)}</div>
+                                <div className="sun-time">{formatTime(cityWeather.sys.sunrise)}</div>
                             </div>
                         </Card>
                         <Card className="sun-card">
                             <FiSunset size={30} className="sun-icon" />
                             <div>
                                 <div className="sun-label">Tramonto</div>
-                                <div className="sun-time">{formatTime(cityMeteo.sys.sunset)}</div>
+                                <div className="sun-time">{formatTime(cityWeather.sys.sunset)}</div>
                             </div>
                         </Card>
                     </Col>
-                    <RowPreferiti preferiti={preferiti}/>
+                    <FavoritesRow favorites={favorites}/>
                 </>}
             </Row>
         </Container>
     </>
 }
-export default DetailMeteo
+export default WeatherDetail

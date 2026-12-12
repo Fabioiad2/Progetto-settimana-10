@@ -2,14 +2,14 @@ import { Card, Col, Container, Row } from "react-bootstrap"
 import { FiGlobe, FiMapPin } from "react-icons/fi"
 import { Link } from "react-router"
 
-const RowPreferiti = ({preferiti})=>{
+const FavoritesRow = ({favorites})=>{
     return <>
      <Container>
             <Row className="g-4">
                 <Col xs={12}>
-                    <h3 className="section-title">I tuoi preferiti</h3>
+                    <h3 className="detail-grid-title mt-4">I tuoi preferiti</h3>
                 </Col>
-                {preferiti.length === 0 && (
+                {favorites.length === 0 && (
                     <Col xs={12}>
                         <Card>
                             <div className="empty-state p-4">
@@ -19,7 +19,7 @@ const RowPreferiti = ({preferiti})=>{
                         </Card>
                     </Col>
                 )}
-              {preferiti.map(p=>(
+              {favorites.map(p=>(
                 <Col sm={12} md={4} key={p.name}>
                     <Link to={`/meteo/${p.name}`}>
                     <Card className="fav-card">
@@ -34,4 +34,4 @@ const RowPreferiti = ({preferiti})=>{
     </>  
 }
 
-export default RowPreferiti
+export default FavoritesRow

@@ -1,7 +1,7 @@
-import RowPreferiti from "./RowPreferiti"
-const Home = ({preferiti})=>{
+import FavoritesRow from "./RowPreferiti"
+const Home = ({favorites})=>{
     return <>
-               <RowPreferiti preferiti={preferiti}/>
+               <FavoritesRow favorites={favorites}/>
     </>
 }
 

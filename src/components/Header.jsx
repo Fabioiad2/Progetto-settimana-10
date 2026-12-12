@@ -2,20 +2,20 @@ import { Button, Container, Dropdown, Form, InputGroup, Navbar } from "react-boo
 import { Link, useNavigate } from "react-router"
 import { FiSun, FiSearch, FiStar, FiMapPin } from "react-icons/fi"
 
-const Header = ({ setSearch, search, preferiti }) => {
+const Header = ({ setSearch, search, favorites }) => {
     const navigate = useNavigate()
 
-    const searchCityMeteo = () => {
+    const searchCityWeather = () => {
         if (!search || !search.trim()) return
         navigate(`/meteo/${search.trim()}`)
     }
 
     const handleKeyDown = (e) => {
-        if (e.key === 'Enter') searchCityMeteo()
+        if (e.key === 'Enter') searchCityWeather()
     }
 
     // Ultimi 3 preferiti, dal più recente
-    const ultimiPreferiti = (preferiti ?? []).slice(-3).reverse()
+    const recentFavorites = (favorites ?? []).slice(-3).reverse()
 
     return (
         <Navbar expand="lg" className="app-header">
@@ -37,21 +37,21 @@ const Header = ({ setSearch, search, preferiti }) => {
                             onKeyDown={handleKeyDown}
                             placeholder="Cerca una città..."
                         />
-                        <Button className="btn-search" onClick={searchCityMeteo}>
+                        <Button className="btn-search" onClick={searchCityWeather}>
                             <FiSearch size={15} /> Cerca
                         </Button>
                     </InputGroup>
 
-                    {ultimiPreferiti.length > 0 && (
+                    {recentFavorites.length > 0 && (
                         <Dropdown align="end" className="fav-dropdown">
                             <Dropdown.Toggle className="fav-dropdown-toggle" aria-label="Preferiti">
                                 <FiStar size={15} />
                                 <span className="fav-dropdown-label">Preferiti</span>
-                                <span className="fav-badge">{(preferiti ?? []).length}</span>
+                                <span className="fav-badge">{(favorites ?? []).length}</span>
                             </Dropdown.Toggle>
 
                             <Dropdown.Menu className="fav-menu">
-                                {ultimiPreferiti.map(p => (
+                                {recentFavorites.map(p => (
                                     <Dropdown.Item as={Link} to={`/meteo/${p.name}`} key={p.name}>
                                         <FiMapPin size={14} className="me-2 fav-menu-pin" />
                                         {p.name}
